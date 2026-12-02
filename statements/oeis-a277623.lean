@@ -36,10 +36,10 @@ noncomputable def greedyState : ℕ → Prefix
       evenDigitsDue := (consumeDigits current.evenDigitsDue next).getD 0 }
 
 /-- Every odd integer whose digits fit at least one possible incoming digit
-state eventually occurs. The digit state can be any count from zero to nine. -/
+state eventually occurs. The digit state can be any count from zero to eight. -/
 theorem main :
     ∀ k : ℕ, Odd k →
-      (∃ need : ℕ, need ≤ 9 ∧ (consumeDigits need k).isSome = true) →
+      (∃ need : ℕ, need ≤ 8 ∧ (consumeDigits need k).isSome = true) →
       ∃ n : ℕ, k ∈ (greedyState n).used := by
   sorry
 
